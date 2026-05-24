@@ -64,9 +64,15 @@ function buildMarkdown(pr: PRInfo, review: ReviewResult): string {
       file.comments.forEach((c) => {
         const badge = c.severity === "critical" ? "🔴 CRITICAL" : c.severity === "warning" ? "🟡 WARNING" : "🔵 SUGGESTION";
         lines.push(`#### ${badge} \`[${c.category}]\``);
-        lines.push(`**Line:** \`${c.line}\``, ``);
+        lines.push(`**Problematic code:** \`${c.line}\``, ``);
         lines.push(`**Issue:** ${c.issue}`, ``);
-        if (c.fix) lines.push(`**Fix:** ${c.fix}`, ``);
+        if (c.fix) lines.push(`**How to fix:** ${c.fix}`, ``);
+        if (c.correctedCode) {
+          lines.push(`**Corrected code:**`);
+          lines.push("```");
+          lines.push(c.correctedCode);
+          lines.push("```", ``);
+        }
         if (c.impact) lines.push(`**Impact:** ${c.impact}`, ``);
       });
     }
@@ -177,7 +183,11 @@ export default function ExportButtons({ pr, review }: ExportButtonsProps) {
         const badgeColor: [number,number,number] = c.severity === "critical" ? [248, 113, 113] : c.severity === "warning" ? [251, 191, 36] : [147, 197, 253];
         addText(`${badge} ${c.category.toUpperCase()}  —  ${c.line}`, 8, true, badgeColor);
         addText(`Issue: ${c.issue}`, 8, false, [209, 213, 219]);
-        if (c.fix) addText(`Fix: ${c.fix}`, 8, false, [110, 231, 183]);
+        if (c.fix) addText(`How to fix: ${c.fix}`, 8, false, [209, 213, 219]);
+        if (c.correctedCode) {
+          addText(`Corrected code:`, 8, true, [110, 231, 183]);
+          addText(c.correctedCode, 8, false, [110, 231, 183]);
+        }
         if (c.impact) addText(`Impact: ${c.impact}`, 8, false, [107, 114, 128]);
       });
     });

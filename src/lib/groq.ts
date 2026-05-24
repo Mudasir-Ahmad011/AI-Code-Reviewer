@@ -5,6 +5,7 @@ export interface LineComment {
   line: string;
   issue: string;
   fix: string;
+  correctedCode: string;
   impact: string;
   severity: "critical" | "warning" | "suggestion";
   category: "bug" | "security" | "performance" | "style" | "logic";
@@ -103,7 +104,8 @@ ${diffs}
         {
           "line": "short exact code snippet from the diff (max 80 chars)",
           "issue": "clear explanation of what is wrong and why it is a problem",
-          "fix": "exact corrected code or step-by-step instruction to resolve this",
+          "fix": "one or two sentences describing what to change and why this approach is correct",
+          "correctedCode": "the complete ready-to-paste replacement code — properly indented, syntactically valid, covering only the lines that need to change. No explanations, no comments, just the corrected code the developer can copy directly into their file.",
           "impact": "what breaks or degrades if this is left unfixed",
           "severity": "critical | warning | suggestion",
           "category": "bug | security | performance | style | logic"
